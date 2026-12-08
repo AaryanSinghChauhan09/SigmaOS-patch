@@ -1,0 +1,18 @@
+[package]
+name = "SigmaOS-patch"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename"
+
+[lib]
+name = "sigmaos_patch"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sigmaos-patch"
+path = "src/main.rs"
+
+[dependencies]
+
+[workspace]

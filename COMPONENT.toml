@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-patch"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename"
+upstream = []
+
+[contract]
+provides = ["sigmaos-patch"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "runtime integration"
