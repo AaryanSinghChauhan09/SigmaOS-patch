@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-patch
 - **Description:** Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename
-- **Implementation:** Rust crate — 2 source file(s), ~465 LOC
+- **Implementation:** Rust crate — 2 source file(s), ~491 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: add STATUS.md with status, connections, AI rules, and roadmap (26 minutes ago)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** patch: fix rename application — read old_path, write new_path, remove source (3 minutes ago)
+- **Working tree:** clean
 
 ## Connection status
 
@@ -25,7 +25,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## AI agent rules for future development
 
-Inspired by: SigmaOS fleet conventions (distro-grade engineering discipline)
+Inspired by: Debian patch
+- Study the named open-source counterpart(s) for interface,
+  edge-case, and packaging conventions; adopt what fits SigmaOS
+  identity and record deliberate divergences in the wiki.
 
 Fleet-wide rules (apply to every change in this repo):
 
