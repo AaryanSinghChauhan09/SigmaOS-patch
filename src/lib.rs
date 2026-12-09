@@ -174,20 +174,24 @@ pub fn apply(patch: &Patch, root: &Path, dry_run: bool) -> Result<Vec<String>, P
             report.push(format!("deleted {}", path.display()));
             continue;
         }
-        let orig = fs::read_to_string(&path)
-            .map_err(|e| PatchError::Apply(format!("cannot read {}: {e}", path.display())))?;
-        let patched = apply_hunks(&orig, &fp.hunks, &path)?;
+        // modify (possibly rename): source is always old_path — for a
+        // rename the file still lives at the old name until we move it
+        let src = root.join(&fp.old_path);
+        let orig = fs::read_to_string(&src)
+            .map_err(|e| PatchError::Apply(format!("cannot read {}: {e}", src.display())))?;
+        let patched = apply_hunks(&orig, &fp.hunks, &src)?;
         if !dry_run {
-            if fp.is_rename && fp.old_path != fp.new_path {
-                let newp = root.join(&fp.new_path);
-                if let Some(parent) = newp.parent() {
-                    fs::create_dir_all(parent)?;
-                }
-                fs::rename(&path, &newp)?;
+            let dst = root.join(&fp.new_path);
+            if let Some(parent) = dst.parent() {
+                fs::create_dir_all(parent)?;
             }
-            fs::write(&path, &patched)?;
+            fs::write(&dst, &patched)?;
+            if fp.is_rename && fp.old_path != fp.new_path {
+                fs::remove_file(&src)
+                    .map_err(|e| PatchError::Apply(format!("{}: {e}", src.display())))?;
+            }
         }
-        report.push(format!("patched {}", path.display()));
+        report.push(format!("patched {}", fp.new_path.display()));
     }
     Ok(report)
 }
@@ -375,6 +379,28 @@ mod tests {
         let p = parse(diff).unwrap();
         apply(&p, &d, false).unwrap();
         assert_eq!(fs::read_to_string(d.join("new.txt")).unwrap(), "one\ntwo\n");
+        let _ = fs::remove_dir_all(&d);
+    }
+
+    #[test]
+    fn rename_moves_and_patches_aaa() {
+        // Arrange — diff renames old.txt -> new.txt with a content change
+        let d = std::env::temp_dir().join(format!("spatchr{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        fs::write(d.join("old.txt"), "alpha\nbeta\ndelta\n").unwrap();
+        let diff = "--- a/old.txt\n+++ b/new.txt\n@@ -1,3 +1,3 @@\n alpha\n-beta\n+gamma\n delta\n";
+        let p = parse(diff).unwrap();
+        assert!(p.files[0].is_rename);
+        // Act
+        let report = apply(&p, &d, false).unwrap();
+        // Assert — old gone, new has patched content
+        assert!(!d.join("old.txt").exists());
+        assert_eq!(
+            fs::read_to_string(d.join("new.txt")).unwrap(),
+            "alpha\ngamma\ndelta\n"
+        );
+        assert!(report[0].contains("new.txt"));
         let _ = fs::remove_dir_all(&d);
     }
 
