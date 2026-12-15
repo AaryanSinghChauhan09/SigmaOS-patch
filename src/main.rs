@@ -8,16 +8,21 @@ use std::process::ExitCode;
 
 use sigmaos_patch::apply_file;
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-patch [options] <patchfile>\n\
+const USAGE: &str = "usage: sigmaos-patch [options] <patchfile>\n\
          \x20 options:\n\
          \x20  -d DIR   apply under DIR (default: current directory)\n\
          \x20  -p N    strip N leading path components (default 1, a/ b/)\n\
          \x20  --dry-run  check applicability without writing\n\
-         \x20  -R        reverse the patch"
-    );
+         \x20  -R        reverse the patch";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn main() -> ExitCode {
@@ -42,7 +47,7 @@ fn main() -> ExitCode {
                 eprintln!("sigmaos-patch: -R not yet supported");
                 return ExitCode::FAILURE;
             }
-            "-h" | "--help" => usage(),
+            "-h" | "--help" => help(),
             a if !a.starts_with('-') && patch_file.is_none() => patch_file = Some(a.to_string()),
             _ => usage(),
         }
