@@ -1,6 +1,6 @@
 ---
 name: sigmaos-patch-maintenance
-description: Maintain SigmaOS-patch (system): Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename
+description: "Maintain SigmaOS-patch (system): Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename"
 ---
 
 # SigmaOS-patch Maintenance & Parity Skill
