@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-patch` code, tests, manifests, or doc
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 3 |
 | **Provides** | "sigmaos-patch" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test
+- **Next Milestone:** runtime integration
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ ebf8df0; clean, pushed
 
 ## 3. Rules & Guidelines
 
