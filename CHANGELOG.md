@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes to `SigmaOS-patch` are documented in this file.
+## Unreleased
 
-The format is based on Keep a Changelog, and this project adheres to
-Semantic Versioning for its component contract.
+### Fixed
 
-## [Unreleased]
+- --help prints usage to stdout and exits 0 (2026-12-15, `7cfdadc`)
 
-### Added
+### Changed
 
-- Initial SigmaOS component implementation: Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename.
+- fix rename application — read old_path, write new_path, remove source (2026-12-09, `61a1731`)
+- unified diff parser + hunk apply with fuzz (2026-12-08, `daf3962`)
