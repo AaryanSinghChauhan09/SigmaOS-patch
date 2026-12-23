@@ -3,7 +3,7 @@
 - **Description:** Unified diff parsing and application: hunks, fuzz offsets, file create/delete/rename
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~496 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-patch`
 
 ## CLI
