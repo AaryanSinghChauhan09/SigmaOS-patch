@@ -1,6 +1,7 @@
 ## SigmaOS-patch
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-patch — Development Plan
 - [patch_Wiki](patch_Wiki.md) — SigmaOS-patch Component Wiki
 
 ## Fleet
