@@ -1,0 +1,1 @@
+**SigmaOS-patch** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-patch) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-patch/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
